@@ -1,0 +1,30 @@
+
+Note, windows users have different interfaces, and I do not know how to do it there, google for that.
+This is Mac, Linux ...
+
+For Gnuplot write your data into a text file, as many columns as you want start with n (time step), and then the
+state at n e.g.  (x,Vx,y,Vy) ... and each row is a new "timestep".
+
+Then you need a plot script, I call them always the same for each plot, e.g. mplot.pp
+
+Simple one:
+
+plot "DATA" u 1:2   with l title "position", \
+      "DATA" u 1:3   with l title " velocity"
+
+pause -1 "Hit return to continue"
+
+
+and you run it with: gnuplot mplot.pp
+
+
+First line is the plot DATA is the name of the text file, you need the " ..." !!
+then u is using 1:2 columns 1 and 2 (you can use any other), with l means a line (you can see p for points),
+and a title.  you see the ,\ this is to have another plot and you there is another line like this.
+
+the pause -1 tells gnuplot that you want to see the plot (compared to saving it to a file ......).
+
+This is only the very tip of the tip of the gnuplot iceberg !!
+google gnuplot and there are many tutorials 
+
+
